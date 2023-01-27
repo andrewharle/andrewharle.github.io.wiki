@@ -1,3 +1,12 @@
+# Adding item to repo
+
+* In `debian/conf` check that distributions is up to date. Then update e.g. for an additional architecture: `reprepro -Vb REPO/debian flood buster arm64`;
+* Ensure that the changes file has been signed e.g. `debsign mongodb_4.0.28-2_arm64.changes`;
+* Add the files to the repo e.g. `reprepro -Vb ../REPO/debian -C experimental include buster mongodb_4.0.28-2_amd64.changes`;
+* Commit the git repo.
+
+# General repo setup info
+
 ```bash
 sudo apt-get update
 sudo apt-get install reprepro
